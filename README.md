@@ -28,19 +28,13 @@ assets/img/                        Images (figures from published papers, portra
 
 To update the site later, upload the changed files to the same repository; GitHub republishes automatically.
 
-## Before you go live: fill in these placeholders
-
-Search the files for `#"` links and `[` brackets.
+## Still to add
 
 | What | Where |
 |---|---|
-| Google Scholar, LinkedIn, GitHub links (`href="#"`) | `index.html`: hero links and contact section |
-| Email address (`your.email@example.com`) | `index.html`: contact section (both the `href` and the text) |
-| CV | Add your PDF as `assets/cv.pdf` |
-| Education | `index.html`: About section, `[Degree, Institution, Year]` |
-| Teaching details and links | `index.html`: Teaching section |
-| Hobby photos and captions | `index.html`: Hobbies section (instructions in the HTML comment there) |
-| "Full list on Google Scholar" link | `index.html`: Publications section |
+| Hobby photos and captions | The Hobbies section was removed until you have photos. Ask Claude to add it back, or see the HTML comment in `index.html`. |
+
+`assets/cv.pdf` is your resume with the phone number removed.
 
 ### Make the contact form deliver messages
 
@@ -50,7 +44,7 @@ GitHub Pages can't process forms by itself. The form is set up for **Formspree**
 2. Copy the form ID (it looks like `xyzabcd`).
 3. In `index.html`, replace `YOUR_FORM_ID` in `action="https://formspree.io/f/YOUR_FORM_ID"`.
 
-Until then, the form politely tells visitors to use your email address instead.
+Until then, the Send button opens the visitor's own email app with the message addressed to you.
 
 ### Adding a custom domain later
 

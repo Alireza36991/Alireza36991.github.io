@@ -184,7 +184,13 @@
       const note = $(".form-note", form);
       const action = form.getAttribute("action") || "";
       if (!action || action.includes("YOUR_FORM_ID")) {
-        note.textContent = "The form isn't connected yet. Please use the email address shown here instead.";
+        // No form service yet: open the visitor's email app with the message pre-filled.
+        const to = form.dataset.mailto || "";
+        const fd = new FormData(form);
+        const subject = `Website message from ${fd.get("name") || "a visitor"}`;
+        const body = `${fd.get("message") || ""}\n\n— ${fd.get("name") || ""} (${fd.get("email") || ""})`;
+        window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        note.textContent = "Opening your email app… If nothing happens, email the address shown here.";
         return;
       }
       note.textContent = "Sending…";
