@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alireza Khalilian — Metalenses &amp; Photonic Design</title>
+<meta name="description" content="Alireza Khalilian, photonics researcher at the University of Michigan–Dearborn: high-NA and polarization metalenses in silicon-rich nitride, from design and fabrication to microscopy and plant imaging.">
+<meta property="og:title" content="Alireza Khalilian — Metalenses &amp; Photonic Design">
+<meta property="og:description" content="High-NA and polarization metalenses, from design to fabricated device. Publications, projects and free photonic-design tutorials.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/multina-lenses.jpg">
+<meta name="theme-color" content="#07090F">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Alireza Khalilian","jobTitle":"Photonics researcher","affiliation":{"@type":"CollegeOrUniversity","name":"University of Michigan–Dearborn"},"knowsAbout":["Metalenses","Metasurfaces","Nanophotonics","Silicon-rich nitride","Polarization imaging"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Alireza Khalilian, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#F4F6FB" stroke-width="1.5"/><path d="M3 10 L16 16 M3 16 H16 M3 22 L16 16" stroke="#FF6B5B" stroke-width="1.4"/><path d="M16 16 L29 16" stroke="#F4F6FB" stroke-width="1.4"/><circle cx="16" cy="16" r="2.6" fill="#FFFFFF"/></svg>
+      Alireza Khalilian
+    </a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#process">Process</a>
+      <a href="#publications">Publications</a>
+      <a href="#learn">Learning Hub</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#contact">Contact</a>
+      <!-- Add your CV as assets/cv.pdf -->
+      <a class="cv" href="assets/cv.pdf">Download CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-label="Introduction">
+  <canvas id="metasurface" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-inner">
+      <p class="eyebrow">PHOTONICS · METASURFACES · NANOFABRICATION</p>
+      <h1 class="split">Flat optics that bend light <em>exactly</em> where it's needed.</h1>
+      <p class="lede reveal" style="--d:.5s">I'm Alireza Khalilian, a researcher in Electrical and Computer Engineering at the University of Michigan–Dearborn. I design, fabricate and test metalenses: high-NA, polarization-sensitive and achromatic, and I'm exploring AI-assisted photonic design.</p>
+      <div class="hero-cta reveal" style="--d:.65s">
+        <a class="btn btn-light" href="#research">Explore my research <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost-dark" href="learn/metalens-phase-profile.html">Try the Phase Lab</a>
+      </div>
+      <!-- Replace # with your profile URLs -->
+      <div class="hero-links reveal" style="--d:.8s">
+        <a href="#">Google Scholar ↗</a>
+        <a href="#">LinkedIn ↗</a>
+        <a href="#">GitHub ↗</a>
+        <a href="#contact">Contact ↗</a>
+      </div>
+    </div>
+  </div>
+  <p class="hero-hint" aria-hidden="true"><span class="dot"></span> Move your cursor: the nanofins re-phase to follow the focus</p>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<!-- ================= HIGHLIGHTS ================= -->
+<section class="highlights" aria-label="Highlights">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><span class="n" data-count="3">3</span><span class="l">journal papers</span><span class="d">Optics Letters ×2 and ACS Photonics; more in preparation</span></div>
+      <div class="stat"><span class="n" data-count="0.99" data-dec="2">0.99</span><span class="l">numerical aperture</span><span class="d">Geometric-phase metalens in silicon-rich nitride</span></div>
+      <div class="stat"><span class="n" data-count="3" data-suffix=" NAs">3 NAs</span><span class="l">on one chip</span><span class="d">0.54 / 0.92 / 0.97 metalens array at 660 nm</span></div>
+      <div class="stat"><span class="n" data-count="37.5" data-dec="1" data-suffix="%">37.5%</span><span class="l">focusing efficiency</span><span class="d">Propagation-phase SRN metalens at NA 0.93</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="wrap about">
+    <figure class="portrait reveal" style="margin:0">
+      <img src="assets/img/portrait.jpg" alt="Portrait of Alireza Khalilian" width="400" height="400">
+    </figure>
+    <div class="about-body">
+      <p class="eyebrow reveal">01 — ABOUT</p>
+      <h2 class="h2 reveal">From meta-atom to working device.</h2>
+      <p class="lede reveal">I work across the whole metalens pipeline: designing meta-atoms with rigorous simulation and inverse design; fabricating silicon-rich nitride devices with CMOS-compatible processes; and putting them to work in high-NA microscopy and polarization-resolved plant imaging. I'm part of the Information Systems, Security and Forensics Lab in ECE at UM–Dearborn.</p>
+      <div class="facts" data-stagger>
+        <div class="fact reveal"><p class="k">FOCUS</p><p class="v">High-NA &amp; achromatic metalenses, polarization imaging</p></div>
+        <div class="fact reveal"><p class="k">AFFILIATION</p><p class="v">ECE, University of Michigan–Dearborn</p></div>
+        <!-- Replace with your degree, institution and year -->
+        <div class="fact reveal"><p class="k">EDUCATION</p><p class="v">[Degree, Institution, Year]</p></div>
+      </div>
+      <div class="reveal">
+        <p class="k" style="font-family:var(--mono);font-size:12px;color:var(--text-3);margin-bottom:12px">TOOLS &amp; METHODS</p>
+        <div class="tools">
+          <span>RCWA</span><span>FDTD</span><span>Inverse design</span><span>AI-assisted design</span><span>Silicon-rich nitride (PECVD)</span><span>E-beam lithography</span><span>Polarimetry</span><span>Fluorescence imaging</span><span>Python</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="section white" id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="titles">
+        <p class="eyebrow reveal">02 — RESEARCH</p>
+        <h2 class="h2 reveal">Selected projects</h2>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filter projects" data-filter-group="project-list">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" type="button" data-filter="imaging" aria-pressed="false">Imaging</button>
+        <button class="filter" type="button" data-filter="fabricated" aria-pressed="false">Fabricated devices</button>
+        <button class="filter" type="button" data-filter="design" aria-pressed="false">Design</button>
+      </div>
+    </div>
+
+    <div id="project-list">
+      <article class="feature glow reveal" data-tags="imaging fabricated">
+        <div class="media">
+          <button class="zoom" type="button" data-zoom="Optical micrographs of the three fabricated metalenses: NA 0.54, 0.92 and 0.97.">
+            <img src="assets/img/multina-lenses.jpg" alt="Optical micrographs of three fabricated metalenses with numerical apertures 0.54, 0.92 and 0.97" loading="lazy">
+          </button>
+        </div>
+        <div class="body">
+          <div class="chips"><span class="chip ink">FEATURED</span><span class="chip ink">Fabricated</span><span class="chip ink">Microscopy</span></div>
+          <h3>Multi-NA metalens array for compact high-NA microscopy</h3>
+          <p>Three co-planar silicon-rich nitride metalenses on a single chip, working at 660 nm. A tailored PECVD film gives a high, tunable refractive index with low absorption, and fluorescence imaging of labelled endothelial cells shows the array is ready for real bio-imaging.</p>
+          <div class="na-chart" role="img" aria-label="Bar chart of the three numerical apertures on one chip: 0.54, 0.92 and 0.97">
+            <span class="cap">NUMERICAL APERTURES ON ONE CHIP · 660 nm</span>
+            <div class="na-row"><span class="lbl">Lens 1</span><span class="track"><span class="bar" style="--w:54%;background:#5B6584;display:block"></span></span><span class="val">0.54</span></div>
+            <div class="na-row"><span class="lbl">Lens 2</span><span class="track"><span class="bar" style="--w:92%;background:#7C8FD6;display:block"></span></span><span class="val">0.92</span></div>
+            <div class="na-row"><span class="lbl">Lens 3</span><span class="track"><span class="bar" style="--w:97%;background:linear-gradient(90deg,#9DB4FF,#FFFFFF);display:block"></span></span><span class="val">0.97</span></div>
+          </div>
+          <div class="meta-line"><a class="link-ink" href="https://doi.org/10.1364/OL.582653">Read the paper ↗</a><span class="src">OPTICS LETTERS · 2026</span></div>
+        </div>
+      </article>
+
+      <div class="cards" data-stagger>
+        <article class="card tilt glow reveal" data-tags="imaging fabricated">
+          <div class="thumb contain"><button class="zoom" type="button" data-zoom="A metalens array images a leaf in two polarizations at once, compared with a conventional lens."><img src="assets/img/plant.jpg" alt="Illustration comparing a conventional lens with a polarization-sensitive metalens array imaging a leaf" loading="lazy"></button></div>
+          <div class="body">
+            <div class="chips"><span class="chip">Fabricated</span><span class="chip">Bio-imaging</span></div>
+            <h3>Polarization-resolved plant imaging</h3>
+            <p>A metalens array captures x- and y-polarized images of leaf tissue at once at the chlorophyll absorption peak, revealing anisotropy in healthy and stressed leaves.</p>
+            <p class="src"><span>ACS PHOTONICS · 2026</span><a href="https://doi.org/10.1021/acsphotonics.5c02144">Paper ↗</a></p>
+          </div>
+        </article>
+        <article class="card tilt glow reveal" data-tags="design">
+          <div class="thumb black"><button class="zoom" type="button" data-zoom="Simulated geometric-phase metalens in silicon-rich nitride focusing red light."><img src="assets/img/sinx-mk1.jpg" alt="3D render of a nanofin metalens on glass focusing red light" loading="lazy"></button></div>
+          <div class="body">
+            <div class="chips"><span class="chip">Design</span><span class="chip">High NA</span></div>
+            <h3>High-NA metalenses with pitch-size control</h3>
+            <p>Tuning pitch in silicon-rich nitride yields a geometric-phase lens with NA 0.99 (26.4% efficiency) and a propagation-phase lens with NA 0.93 (37.5%) at 685 nm.</p>
+            <p class="src"><span>OPTICS LETTERS · 2025</span><a href="https://doi.org/10.1364/OL.545309">Paper ↗</a></p>
+          </div>
+        </article>
+        <article class="card wip reveal" data-tags="design">
+          <div class="chips"><span class="chip neutral">IN PREPARATION</span></div>
+          <h3>Work in progress</h3>
+          <div class="wip-item"><strong>AI-assisted design of achromatic metalenses</strong><span>Manuscript to be submitted soon.</span></div>
+          <div class="wip-item"><strong>Metasurface optics for hardware security</strong><span>Manuscript to be submitted soon.</span></div>
+          <p style="margin-top:auto;font-size:14px;color:var(--text-3)">Details will be shared here after publication.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="titles">
+        <p class="eyebrow reveal">03 — DESIGN TO DEVICE</p>
+        <h2 class="h2 reveal">One workflow, from simulation to a lens you can hold.</h2>
+      </div>
+    </div>
+    <div class="process" data-stagger>
+      <article class="step tilt reveal">
+        <div class="thumb contain"><img src="assets/img/unit-cell.jpg" alt="Unit-cell schematic: a silicon-rich nitride nanofin on silica, with length, width, height, rotation angle and pitch" loading="lazy"></div>
+        <div class="body"><span class="num">01</span><h3>Design</h3><p>Meta-atom libraries from RCWA and FDTD simulation, and inverse design of the lens phase.</p></div>
+      </article>
+      <article class="step tilt reveal">
+        <div class="thumb"><img src="assets/img/cleanroom.jpg" alt="Alireza Khalilian in a cleanroom gown at the Lurie Nanofabrication Facility, holding a sample wafer" style="object-position:50% 20%" loading="lazy"></div>
+        <div class="body"><span class="num">02</span><h3>Fabricate</h3><p>Tunable-index silicon-rich nitride, e-beam lithography and CMOS-compatible steps at the Lurie Nanofabrication Facility, University of Michigan.</p></div>
+      </article>
+      <article class="step tilt reveal">
+        <div class="thumb contain"><img src="assets/img/bench.jpg" alt="Optical bench render: collimated source, sample holder, objectives, metalens array and camera" loading="lazy"></div>
+        <div class="body"><span class="num">03</span><h3>Characterize</h3><p>Focal-spot scans, focusing efficiency and polarization-resolved measurements on a custom bench.</p></div>
+      </article>
+      <article class="step tilt reveal">
+        <div class="thumb"><img src="assets/img/multina-imaging.jpg" alt="Resolution-target and logo images captured through a fabricated metalens" loading="lazy"></div>
+        <div class="body"><span class="num">04</span><h3>Apply</h3><p>Compact high-NA microscopy, fluorescence imaging and label-free plant imaging.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section class="section white" id="publications">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="titles">
+        <p class="eyebrow reveal">04 — PUBLICATIONS</p>
+        <h2 class="h2 reveal">Publications</h2>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filter publications" data-filter-group="pub-list">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" type="button" data-filter="journal" aria-pressed="false">Journal</button>
+        <button class="filter" type="button" data-filter="prep" aria-pressed="false">In preparation</button>
+      </div>
+    </div>
+    <div class="pubs" id="pub-list">
+      <div class="pub prep reveal" data-tags="prep">
+        <p class="yr">—</p>
+        <div class="info">
+          <p class="k" style="font-family:var(--mono);font-size:12px;color:var(--text-3)">IN PREPARATION</p>
+          <p><strong>A. Khalilian</strong> et al., AI-assisted design of achromatic metalenses.</p>
+          <p><strong>A. Khalilian</strong> et al., Metasurface optics for hardware security.</p>
+        </div>
+      </div>
+      <article class="pub reveal" data-tags="journal">
+        <p class="yr">2026</p>
+        <div class="thumb"><img src="assets/img/plant.jpg" alt="" loading="lazy" style="object-fit:contain"></div>
+        <div class="info">
+          <h3>Polarization-resolved plant tissue imaging using a metalens array</h3>
+          <p class="au"><strong>A. Khalilian</strong>, M. Sh. Yeganeh, K. Tsoi, B. Yu, J. F. Lo, Y. Yi</p>
+          <p class="venue">ACS Photonics 13(9), 2348–2357</p>
+          <div class="actions"><a href="https://doi.org/10.1021/acsphotonics.5c02144">DOI ↗</a><button type="button" data-bib="bib-plant">Copy BibTeX</button></div>
+        </div>
+      </article>
+      <article class="pub reveal" data-tags="journal">
+        <p class="yr">2026</p>
+        <div class="thumb" style="background:#0F1320"><img src="assets/img/multina-lenses.jpg" alt="" loading="lazy"></div>
+        <div class="info">
+          <h3>Multi-NA metalens array for compact high-NA microscopy</h3>
+          <p class="au"><strong>A. Khalilian</strong>, J. Fan, M. Serhan, M. Sh. Yeganeh, J. F. Lo, Y. Yi</p>
+          <p class="venue">Optics Letters 51(5), 1140–1143</p>
+          <div class="actions"><a href="https://doi.org/10.1364/OL.582653">DOI ↗</a><button type="button" data-bib="bib-multina">Copy BibTeX</button></div>
+        </div>
+      </article>
+      <article class="pub reveal" data-tags="journal">
+        <p class="yr">2025</p>
+        <div class="thumb" style="background:#000"><img src="assets/img/sinx-mk2.jpg" alt="" loading="lazy"></div>
+        <div class="info">
+          <h3>High-numerical-aperture and high-efficiency polarization-based metalenses with pitch size control utilizing silicon-rich nitride</h3>
+          <p class="au"><strong>A. Khalilian</strong>, B. Yu, K. Tsoi, Y. Yi</p>
+          <p class="venue">Optics Letters 50(2), 503–506</p>
+          <div class="actions"><a href="https://doi.org/10.1364/OL.545309">DOI ↗</a><button type="button" data-bib="bib-sinx">Copy BibTeX</button></div>
+        </div>
+      </article>
+    </div>
+    <p class="reveal" style="margin-top:28px"><a href="#" style="font-weight:500">Full list on Google Scholar →</a></p>
+  </div>
+</section>
+
+<!-- ================= LEARNING HUB ================= -->
+<section class="section" id="learn">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="titles">
+        <p class="eyebrow reveal">05 — LEARNING HUB</p>
+        <h2 class="h2 reveal">Photonic design, from first principles to inverse design.</h2>
+        <p class="lede reveal">Free tutorials with worked equations, interactive tools and Python you can run, arranged as a path to follow in order.</p>
+      </div>
+    </div>
+    <div class="banner reveal">
+      <img src="assets/img/sinx-mk2.jpg" alt="Render of a silicon-rich nitride metalens focusing red light" loading="lazy">
+      <div class="over">
+        <p>Start here: what phase does a metalens need, and why does it only focus one color?</p>
+        <a class="btn btn-light" href="learn/metalens-phase-profile.html">Open the Phase Lab <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="path" data-stagger>
+      <div class="lesson soon tilt glow reveal">
+        <span class="n">01</span><span class="lvl">BEGINNER</span><span class="t">Fundamentals</span>
+        <span class="d">Wave optics, Maxwell's equations, diffraction and dispersion.</span>
+        <span class="go">Coming soon</span>
+      </div>
+      <a class="lesson tilt glow reveal" href="learn/metalens-phase-profile.html">
+        <span class="n">02</span><span class="lvl">INTERMEDIATE · AVAILABLE</span><span class="t">Metasurfaces &amp; metalenses</span>
+        <span class="d">The hyperbolic phase profile, geometric phase and chromatic focal shift, with an interactive lab.</span>
+        <span class="go">Start the lesson <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+      <div class="lesson soon tilt glow reveal">
+        <span class="n">03</span><span class="lvl">INTERMEDIATE</span><span class="t">Simulation methods</span>
+        <span class="d">FDTD, RCWA and FEM, with practical setup tips.</span>
+        <span class="go">Coming soon</span>
+      </div>
+      <div class="lesson soon tilt glow reveal">
+        <span class="n">04</span><span class="lvl">ADVANCED</span><span class="t">Inverse design &amp; AI</span>
+        <span class="d">Optimization, adjoint methods and AI-assisted design.</span>
+        <span class="go">Coming soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTERESTS ================= -->
+<section class="section dark" id="interests">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="titles">
+        <p class="eyebrow reveal">06 — BEYOND THE LAB</p>
+        <h2 class="h2 reveal" style="color:#FFFFFF">Hobbies &amp; interests</h2>
+      </div>
+    </div>
+    <!-- Replace each placeholder tile with:
+         <div class="tile photo big"><img src="assets/img/your-photo.jpg" alt="..."><span class="cap">Category</span><span class="t">Title</span></div> -->
+    <div class="mosaic" data-stagger>
+      <div class="tile placeholder big reveal"><span class="cap">[PHOTO]</span><span class="t">[Hobby 1, e.g. photography]</span></div>
+      <div class="tile placeholder reveal"><span class="cap">[PHOTO]</span><span class="t">[Hobby 2]</span></div>
+      <div class="tile placeholder reveal"><span class="cap">[PHOTO]</span><span class="t">[Hobby 3]</span></div>
+      <div class="tile placeholder wide reveal"><span class="cap">[PHOTO]</span><span class="t">[Hobby 4: a line about why you love it]</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEACHING ================= -->
+<section class="section" id="teaching">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="titles">
+        <p class="eyebrow reveal">07 — TEACHING</p>
+        <h2 class="h2 reveal">Teaching</h2>
+      </div>
+    </div>
+    <div class="teach glow reveal">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <p style="font-family:var(--mono);font-size:13px;color:var(--text-3)">ECE 270 · UNIVERSITY OF MICHIGAN–DEARBORN</p>
+        <h3>Computer Methods in ECE</h3>
+        <p>Recitation instructor. [Term(s) taught and a line about what the recitations cover.]</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-ghost" href="#">Recitation notes</a>
+        <a class="btn btn-ghost" href="#">Practice problems</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section dark" id="contact">
+  <div class="wrap contact">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <p class="eyebrow reveal">08 — CONTACT</p>
+      <h2 class="h2 reveal">Let's talk about flat optics, collaborations or photonic design roles.</h2>
+      <!-- Replace with your email address (both the href and the text) -->
+      <a class="mail reveal" href="mailto:your.email@example.com">your.email@example.com</a>
+      <div class="hero-links reveal">
+        <a href="#">Google Scholar ↗</a><a href="#">LinkedIn ↗</a><a href="#">GitHub ↗</a>
+      </div>
+    </div>
+    <!-- To receive messages: create a free form at formspree.io and replace YOUR_FORM_ID -->
+    <form class="form reveal" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+      <div><button class="btn btn-light" type="submit">Send message <span class="arrow" aria-hidden="true">→</span></button></div>
+      <p class="form-note" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Alireza Khalilian</span>
+    <span>Hero: a live metalens. Each fin is rotated by half the local lens phase.</span>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Enlarged figure">
+  <button class="lb-close" type="button" aria-label="Close">✕</button>
+  <div class="lb-body"></div>
+</dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- BibTeX sources for the Copy buttons -->
+<script type="text/plain" id="bib-plant">@article{Khalilian2026plant,
+  author  = {Khalilian, Alireza and Yeganeh, Mehdi Sh. and Tsoi, Konstantin and Yu, Bowen and Lo, Joe Fujiou and Yi, Yasha},
+  title   = {Polarization-resolved plant tissue imaging using a metalens array},
+  journal = {ACS Photonics},
+  volume  = {13},
+  number  = {9},
+  pages   = {2348--2357},
+  year    = {2026},
+  doi     = {10.1021/acsphotonics.5c02144}
+}</script>
+<script type="text/plain" id="bib-multina">@article{Khalilian2026multiNA,
+  author  = {Khalilian, Alireza and Fan, Jie and Serhan, Mohammad and Yeganeh, Mehdi Sh. and Lo, Joe Fujiou and Yi, Yasha},
+  title   = {Multi-{NA} metalens array for compact high-{NA} microscopy},
+  journal = {Optics Letters},
+  volume  = {51},
+  number  = {5},
+  pages   = {1140--1143},
+  year    = {2026},
+  doi     = {10.1364/OL.582653}
+}</script>
+<script type="text/plain" id="bib-sinx">@article{Khalilian2025,
+  author  = {Khalilian, Alireza and Yu, Bowen and Tsoi, Konstantin and Yi, Yasha},
+  title   = {High-numerical-aperture and high-efficiency polarization-based metalenses with pitch size control utilizing silicon-rich nitride},
+  journal = {Optics Letters},
+  volume  = {50},
+  number  = {2},
+  pages   = {503--506},
+  year    = {2025},
+  doi     = {10.1364/OL.545309}
+}</script>
+
+<script src="assets/js/hero.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

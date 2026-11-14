@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The phase profile of a metalens — Learning Hub · Alireza Khalilian</title>
+<meta name="description" content="An interactive tutorial on the hyperbolic phase profile of a metalens, geometric phase, and why simple metalenses focus each color at a different distance.">
+<meta name="theme-color" content="#07090F">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  .page-top .art { position: absolute; right: -6%; top: 0; bottom: 0; width: 52%; opacity: .55; pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+  .page-top .art img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 800px) { .page-top .art { width: 100%; right: 0; opacity: .22; } }
+  .page-top .wrap { position: relative; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav scrolled">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html" aria-label="Alireza Khalilian, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#F4F6FB" stroke-width="1.5"/><path d="M3 10 L16 16 M3 16 H16 M3 22 L16 16" stroke="#FF6B5B" stroke-width="1.4"/><path d="M16 16 L29 16" stroke="#F4F6FB" stroke-width="1.4"/><circle cx="16" cy="16" r="2.6" fill="#FFFFFF"/></svg>
+      Alireza Khalilian
+    </a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#learn" class="active">Learning Hub</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-top">
+  <div class="art" aria-hidden="true"><img src="../assets/img/sinx-mk1.jpg" alt=""></div>
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html#learn">Learning Hub</a> / Metasurfaces &amp; metalenses</p>
+    <h1 class="split">The phase profile of a metalens</h1>
+    <p class="lede reveal" style="--d:.4s">A metalens focuses light with a flat layer of nanostructures instead of a curved surface. Here is the phase that layer has to imprint, how nanofins produce it, and why a simple metalens focuses each color at a different distance.</p>
+    <div class="chips reveal" style="--d:.55s"><span class="chip ink">INTERMEDIATE</span><span class="chip ink">~15 MIN</span><span class="chip ink">INTERACTIVE LAB</span><span class="chip ink">PYTHON</span></div>
+  </div>
+</section>
+
+<div class="wrap doc">
+  <nav class="toc" aria-label="On this page">
+    <p class="k">ON THIS PAGE</p>
+    <a href="#idea">The idea</a>
+    <a href="#phase">The hyperbolic phase</a>
+    <a href="#geometric">Making phase with nanofins</a>
+    <a href="#lab">Phase Lab</a>
+    <a href="#chromatic">Why it's chromatic</a>
+    <a href="#code">Try it in Python</a>
+    <a href="#reading">Further reading</a>
+  </nav>
+
+  <article class="article">
+    <h2 id="idea" class="reveal">The idea</h2>
+    <p class="reveal">For light from every point on the lens to arrive at the focus in step, each point must delay the wave by just enough to make up for its extra path to the focal point. Points near the edge travel farther, so they need less added delay than the centre. A conventional lens does this with glass thickness; a metalens does it with a phase that changes across a flat surface.</p>
+    <figure class="reveal">
+      <img src="../assets/img/coin-lens.jpg" alt="A fabricated metalens chip next to a US quarter; the lens is a tiny dot at the centre of the chip" loading="lazy">
+      <figcaption>The whole lens is the small dot circled on the chip, shown next to a US quarter for scale.</figcaption>
+    </figure>
+
+    <h2 id="phase" class="reveal">The hyperbolic phase</h2>
+    <div class="eq reveal" role="math" aria-label="phi of r equals minus two pi over lambda times the square root of r squared plus f squared minus f">φ(r) = −(2π / λ<sub>d</sub>) · ( √(r<sup>2</sup> + f<sup>2</sup>) − f )</div>
+    <p class="reveal">Here <em>r</em> is the distance from the lens centre, <em>f</em> the focal length and <em>λ<sub>d</sub></em> the design wavelength. The phase only matters modulo 2π, so in practice it is wrapped into 0–2π. The wrapped profile is a set of rings that get narrower toward the edge, much like a Fresnel zone plate.</p>
+    <p class="reveal">The numerical aperture follows directly from the geometry: NA = R / √(R² + f²) for a lens of radius R. A high-NA lens bends light at steep angles, which makes the outer rings very narrow and demands meta-atoms that can be packed tightly.</p>
+
+    <h2 id="geometric" class="reveal">Making phase with nanofins</h2>
+    <p class="reveal">One way to imprint the phase is the <strong>geometric (Pancharatnam–Berry) phase</strong>. A rectangular nanofin acts like a tiny half-wave plate; for circularly polarized light, rotating a fin by an angle θ adds a phase of 2θ to the converted light. So each fin is simply rotated by <em>θ(r) = φ(r) / 2</em>.</p>
+    <div class="callout reveal">The animation at the top of the <a href="../index.html">home page</a> is exactly this rule: every fin is rotated by half the local lens phase, and the focal point follows your cursor.</div>
+    <figure class="reveal">
+      <img src="../assets/img/unit-cell.jpg" alt="Unit cell: a silicon-rich nitride nanofin of length L, width W and height h on a silica base, rotated by angle theta, with pitch size marked" loading="lazy" style="max-width:340px;margin:0 auto;background:#fff">
+      <figcaption>A silicon-rich nitride nanofin unit cell: length L, width W, height h, rotation θ and pitch.</figcaption>
+    </figure>
+
+    <h2 id="lab" class="reveal">Phase Lab</h2>
+    <p class="reveal">Change the design and watch the phase profile, the zone pattern and the focus respond. Then move the illumination wavelength away from the design wavelength to see the focus drift.</p>
+    <div class="lab reveal" id="phase-lab">
+      <div class="lab-head"><h3>Phase Lab</h3><span>Ideal thin-lens model · hyperbolic phase</span></div>
+      <div class="controls">
+        <div class="ctl"><label for="in-ld"><span>Design wavelength λ<sub>d</sub></span> <output id="out-ld">532 nm</output></label><input id="in-ld" class="spectrum" type="range" min="400" max="700" step="1" value="532"></div>
+        <div class="ctl"><label for="in-l"><span>Illumination wavelength λ</span> <output id="out-l">532 nm</output></label><input id="in-l" class="spectrum" type="range" min="400" max="700" step="1" value="532"></div>
+        <div class="ctl"><label for="in-f"><span>Focal length f</span> <output id="out-f">50 µm</output></label><input id="in-f" type="range" min="10" max="150" step="1" value="50"></div>
+        <div class="ctl"><label for="in-r"><span>Lens radius R</span> <output id="out-r">25 µm</output></label><input id="in-r" type="range" min="5" max="60" step="1" value="25"></div>
+      </div>
+      <div class="readouts">
+        <div class="readout"><p class="k">NUMERICAL APERTURE</p><p class="v" id="ro-na">0.447</p></div>
+        <div class="readout"><p class="k">FOCUS AT λ</p><p class="v" id="ro-f">50.0 µm</p></div>
+        <div class="readout"><p class="k">FOCAL SHIFT Δf</p><p class="v" id="ro-df">0.0 µm</p></div>
+        <div class="readout"><p class="k">SPOT SIZE ≈ λ / 2NA</p><p class="v" id="ro-spot">0.60 µm</p></div>
+      </div>
+      <div class="plots">
+        <div class="plot"><span class="cap">WRAPPED PHASE φ(r) mod 2π</span><canvas id="cv-phase" role="img" aria-label="Plot of the wrapped phase versus radius"></canvas></div>
+        <div class="plot"><span class="cap">ZONE PATTERN (TOP VIEW)</span><canvas id="cv-map" role="img" aria-label="Top view of the wrapped phase across the lens, shown as rings"></canvas></div>
+        <div class="plot wide"><span class="cap">SIDE VIEW · RAYS AT λ, DASHED LINE = DESIGN FOCUS</span><canvas id="cv-rays" role="img" aria-label="Side view of rays focusing after the lens; the focus moves when the wavelength changes"></canvas></div>
+      </div>
+      <div><button class="btn btn-light" type="button" id="sweep">Sweep the spectrum <span class="arrow" aria-hidden="true">→</span></button></div>
+    </div>
+
+    <h2 id="chromatic" class="reveal">Why it's chromatic</h2>
+    <p class="reveal">The phase is designed for one wavelength. A wrapped, diffractive phase profile behaves like a grating whose deflection angle grows with wavelength, so the focal length scales roughly as <em>f(λ) ≈ f · λ<sub>d</sub> / λ</em>. Red light focuses closer to the lens than green, and blue farther away. That's the opposite ordering to a glass lens, and much stronger.</p>
+    <p class="reveal">Achromatic metalenses fight this by choosing meta-atoms that also control how quickly their phase changes with frequency (their group delay), so every wavelength arrives at the same focus. The range of group delay a meta-atom library can reach limits how large an achromatic metalens can be, which is one of the central problems in the field.</p>
+
+    <h2 id="code" class="reveal">Try it in Python</h2>
+    <pre class="code reveal"><button class="copy-code" type="button">Copy</button><code><span class="k">import</span> numpy <span class="k">as</span> np
+
+lam_d = <span class="n">0.532</span>   <span class="c"># design wavelength (µm)</span>
+f     = <span class="n">50.0</span>    <span class="c"># focal length (µm)</span>
+R     = <span class="n">25.0</span>    <span class="c"># lens radius (µm)</span>
+r = np.linspace(<span class="n">0</span>, R, <span class="n">2001</span>)
+
+phase   = -<span class="n">2</span>*np.pi/lam_d * (np.sqrt(r**<span class="n">2</span> + f**<span class="n">2</span>) - f)
+wrapped = np.mod(phase, <span class="n">2</span>*np.pi)
+theta   = wrapped / <span class="n">2</span>          <span class="c"># nanofin rotation for geometric phase</span>
+
+NA = R / np.sqrt(R**<span class="n">2</span> + f**<span class="n">2</span>)
+<span class="k">for</span> lam <span class="k">in</span> (<span class="n">0.45</span>, <span class="n">0.532</span>, <span class="n">0.65</span>):
+    print(f<span class="n">"λ = {lam*1e3:.0f} nm → f ≈ {f*lam_d/lam:.1f} µm"</span>)</code></pre>
+
+    <h2 id="reading" class="reveal">Further reading</h2>
+    <ul class="reveal" style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;color:#2B2F38">
+      <li>N. Yu and F. Capasso, “Flat optics with designer metasurfaces,” <em>Nature Materials</em> 13, 139–150 (2014). <a href="https://doi.org/10.1038/nmat3839">DOI ↗</a></li>
+      <li>M. Khorasaninejad et al., “Metalenses at visible wavelengths: diffraction-limited focusing and subwavelength resolution imaging,” <em>Science</em> 352, 1190–1194 (2016). <a href="https://doi.org/10.1126/science.aaf6644">DOI ↗</a></li>
+      <li>W. T. Chen et al., “A broadband achromatic metalens for focusing and imaging in the visible,” <em>Nature Nanotechnology</em> 13, 220–226 (2018). <a href="https://doi.org/10.1038/s41565-017-0034-6">DOI ↗</a></li>
+      <li>A. Khalilian, B. Yu, K. Tsoi, Y. Yi, “High-numerical-aperture and high-efficiency polarization-based metalenses with pitch size control utilizing silicon-rich nitride,” <em>Optics Letters</em> 50, 503–506 (2025). <a href="https://doi.org/10.1364/OL.545309">DOI ↗</a></li>
+    </ul>
+
+    <div class="pager">
+      <a href="../index.html#learn"><span class="k">← BACK</span><span>Learning Hub</span></a>
+      <a href="../index.html#learn" style="text-align:right"><span class="k">NEXT · COMING SOON</span><span>Meta-atom libraries</span></a>
+    </div>
+  </article>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Alireza Khalilian</span>
+    <span><a href="../index.html">Home</a></span>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/phase-lab.js"></script>
+</body>
+</html>
