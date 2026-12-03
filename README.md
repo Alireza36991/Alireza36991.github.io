@@ -6,10 +6,13 @@ A static website (HTML, CSS and JavaScript, no build step, no dependencies) read
 index.html                         Home page
 learn/metalens-phase-profile.html  Learning Hub tutorial with the interactive Phase Lab
 assets/css/style.css               All styles
-assets/js/hero.js                  Live metasurface animation in the hero
-assets/js/main.js                  Nav, scroll effects, filters, BibTeX copy, lightbox, contact form
+assets/js/hero-gl.js               Hero: live WebGL Huygens–Fresnel metalens simulation (achromatic vs single-wavelength)
+assets/js/fins.js                  "Geometric phase" band: nanofins rotated by half the lens phase
+assets/js/pic.js                   "Integrated photonics" band: 8-channel optical phased array with a steerable beam
+assets/js/main.js                  Nav, intro, scroll effects, NA light cones, loupe, filters, BibTeX copy, contact form
 assets/js/phase-lab.js             Phase Lab tutorial tool
 assets/img/                        Images (figures from published papers, portrait, cleanroom photo)
+assets/cv.pdf                      Resume with the phone number removed
 .nojekyll                          Tells GitHub Pages to serve files as they are
 ```
 
@@ -63,5 +66,6 @@ plus a `CNAME` for `www`). Tick **Enforce HTTPS** once it appears.
 
 ## Notes
 
-- Animations respect the visitor's "reduce motion" setting, and the hero animation pauses when it's off-screen.
+- Animations respect the visitor's "reduce motion" setting and pause when off-screen; the hero lowers its own resolution on slower graphics cards.
+- `assets/js/hero.js` from the first version is no longer used and can be deleted from the repository.
 - The two manuscripts in preparation are mentioned only by topic, with no figures or results.

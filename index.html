@@ -9,20 +9,31 @@
 <meta property="og:description" content="High-NA and polarization metalenses, from design to fabricated device. Publications, projects and free photonic-design tutorials.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/multina-lenses.jpg">
-<meta name="theme-color" content="#07090F">
+<meta name="theme-color" content="#05060A">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
+<script>
+(function () {
+  var d = document.documentElement; d.classList.add("js");
+  try {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("ak-intro")) {
+      d.classList.add("intro"); sessionStorage.setItem("ak-intro", "1");
+    }
+  } catch (e) {}
+})();
+</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Alireza Khalilian","jobTitle":"Optical Hardware Engineer and Ph.D. Candidate","sameAs":["https://www.linkedin.com/in/alireza-khalilian-75793bbb/","https://scholar.google.com/citations?user=fOyrANsAAAAJ","https://github.com/Alireza36991"],"affiliation":{"@type":"CollegeOrUniversity","name":"University of Michigan–Dearborn"},"knowsAbout":["Metalenses","Metasurfaces","Nanophotonics","Silicon-rich nitride","Polarization imaging"]}
+{"@context":"https://schema.org","@type":"Person","name":"Alireza Khalilian","jobTitle":"Optical Hardware Engineer and Ph.D. Candidate","sameAs":["https://www.linkedin.com/in/alireza-khalilian-75793bbb/","https://scholar.google.com/citations?user=fOyrANsAAAAJ","https://github.com/Alireza36991"],"affiliation":{"@type":"CollegeOrUniversity","name":"University of Michigan–Dearborn"},"knowsAbout":["Metalenses","Metasurfaces","Nanophotonics","Silicon-rich nitride","Polarization imaging","Optical system design"]}
 </script>
 </head>
 <body>
+<div class="intro-screen" aria-hidden="true"><span class="intro-focus"></span><p class="intro-name">Alireza Khalilian</p></div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
-
+<div class="grain" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="#top" aria-label="Alireza Khalilian, home">
@@ -39,7 +50,6 @@
       <a href="#process">Process</a>
       <a href="#publications">Publications</a>
       <a href="#learn">Learning Hub</a>
-      <a href="#teaching">Teaching</a>
       <a href="#contact">Contact</a>
       <a class="cv" href="assets/cv.pdf">Download CV</a>
     </nav>
@@ -48,76 +58,92 @@
 
 <main id="main">
 
-<!-- ================= HERO ================= -->
 <section class="hero" id="top" aria-label="Introduction">
-  <canvas id="metasurface" aria-hidden="true"></canvas>
+  <canvas id="wavefield" aria-hidden="true"></canvas>
+  <svg class="lens-overlay" aria-hidden="true"></svg>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-inner">
-      <p class="eyebrow">OPTICAL HARDWARE ENGINEER · PH.D. CANDIDATE</p>
-      <h1 class="split">Flat optics that bend light <em>exactly</em> where it's needed.</h1>
-      <p class="lede reveal" style="--d:.5s">I'm Alireza Khalilian, a Ph.D. candidate in Electrical and Computer Engineering at the University of Michigan–Dearborn (Dec. 2026). I design, build and validate imaging optics, from optical simulation and nanofabrication to complete light paths from laser source to camera sensor.</p>
-      <div class="hero-cta reveal" style="--d:.65s">
+      <p class="eyebrow">Optical hardware engineer · Ph.D. candidate</p>
+      <h1 class="split ca">Flat optics that bend light <em>exactly</em> where it's needed.</h1>
+      <p class="lede reveal" style="--d:.55s">I'm Alireza Khalilian, a Ph.D. candidate in Electrical and Computer Engineering at the University of Michigan–Dearborn (Dec. 2026). I design, build and validate imaging optics, from optical simulation and nanofabrication to complete light paths from laser source to camera sensor.</p>
+      <div class="hero-cta reveal" style="--d:.7s">
         <a class="btn btn-light" href="#research">Explore my research <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost-dark" href="learn/metalens-phase-profile.html">Try the Phase Lab</a>
+        <a class="btn btn-ghost" href="learn/metalens-phase-profile.html">Try the Phase Lab</a>
       </div>
-      <div class="hero-links reveal" style="--d:.8s">
+      <div class="hero-links reveal" style="--d:.85s">
         <a href="https://scholar.google.com/citations?user=fOyrANsAAAAJ&amp;hl=en">Google Scholar ↗</a>
         <a href="https://www.linkedin.com/in/alireza-khalilian-75793bbb/">LinkedIn ↗</a>
         <a href="assets/cv.pdf">CV (PDF) ↗</a>
         <a href="#contact">Contact ↗</a>
       </div>
     </div>
+    <div class="sim-panel reveal" style="--d:1.1s" role="group" aria-label="Wave-optics simulation controls">
+      <p class="sim-k">LIVE WAVE-OPTICS SIMULATION</p>
+      <div class="seg" role="group" aria-label="Lens design">
+        <button type="button" data-sim-mode="1" aria-pressed="true">Achromatic</button>
+        <button type="button" data-sim-mode="0" aria-pressed="false">Single-wavelength</button>
+      </div>
+      <p class="sim-note" id="sim-note" aria-live="polite">Each color gets its own ideal phase, so all three wavelengths meet at one focal spot.</p>
+      <div class="sim-legend"><span style="--c:#6AA8FF">450 nm</span><span style="--c:#57E39A">532 nm</span><span style="--c:#FF6B5B">650 nm</span></div>
+    </div>
   </div>
-  <p class="hero-hint" aria-hidden="true"><span class="dot"></span> Move your cursor: the nanofins re-phase to follow the focus</p>
-  <span class="scroll-cue" aria-hidden="true"></span>
+  <p class="hero-hint" aria-hidden="true"><span class="dot"></span> Move your cursor to steer the focus</p>
 </section>
 
-<!-- ================= HIGHLIGHTS ================= -->
 <section class="highlights" aria-label="Highlights">
   <div class="wrap">
     <div class="stats">
       <div class="stat"><span class="n" data-count="6" data-suffix="+">6+</span><span class="l">years in optical engineering</span><span class="d">Imaging optics, light paths and fiber-optic sensor hardware</span></div>
       <div class="stat"><span class="n" data-count="15" data-suffix="+">15+</span><span class="l">publications &amp; talks</span><span class="d">Incl. an Optics Letters Editor's Pick; CLEO and SPIE Photonics West talks</span></div>
-      <div class="stat"><span class="n" data-count="321">321</span><span class="l">citations</span><span class="d">h-index 11 on <a href="https://scholar.google.com/citations?user=fOyrANsAAAAJ&amp;hl=en" style="color:var(--accent-ink)">Google Scholar</a></span></div>
+      <div class="stat"><span class="n" data-count="321">321</span><span class="l">citations</span><span class="d">h-index 11 on <a href="https://scholar.google.com/citations?user=fOyrANsAAAAJ&amp;hl=en">Google Scholar</a></span></div>
       <div class="stat"><span class="n" data-count="0.97" data-dec="2">0.97</span><span class="l">numerical aperture</span><span class="d">Fabricated and validated high-NA imaging lenses</span></div>
     </div>
   </div>
 </section>
 
-<!-- ================= ABOUT ================= -->
 <section class="section" id="about">
   <div class="wrap about">
-    <figure class="portrait reveal" style="margin:0">
+    <figure class="portrait reveal">
       <img src="assets/img/portrait.jpg" alt="Portrait of Alireza Khalilian" width="400" height="400">
+      <span class="orbit" aria-hidden="true"><span class="glow-dot"></span></span>
     </figure>
     <div class="about-body">
-      <p class="eyebrow reveal">01 — ABOUT</p>
-      <h2 class="h2 reveal">From optical simulation to a validated system.</h2>
-      <p class="lede reveal">I'm an optical hardware engineer with 6+ years of hands-on work: 4+ years designing, building and validating imaging optics and complete light paths, and 2 years developing fiber-optic sensor hardware. I take ownership from optical simulation (Zemax OpticStudio, Lumerical FDTD, RCWA) through fabrication, alignment and integration, to test planning, validation and root-cause analysis. My dissertation is on <em>metasurface platforms for multimodal imaging</em>.</p>
+      <p class="eyebrow reveal">01 — About</p>
+      <h2 class="h2 ca reveal">From optical simulation to a <em>validated</em> system.</h2>
+      <p class="lede reveal">I'm an optical hardware engineer with 6+ years of hands-on work: 4+ years designing, building and validating imaging optics and complete light paths, and 2 years developing fiber-optic sensor hardware. I take ownership from optical simulation (Zemax OpticStudio, Lumerical FDTD, RCWA) through fabrication, alignment and integration, to test planning, validation and root-cause analysis. My dissertation is on metasurface platforms for multimodal imaging.</p>
       <div class="facts" data-stagger>
         <div class="fact reveal"><p class="k">FOCUS</p><p class="v">Imaging optics, high-NA &amp; polarization metalenses, test &amp; validation</p></div>
         <div class="fact reveal"><p class="k">PH.D. · EXPECTED DEC. 2026</p><p class="v">Electrical &amp; Computer Engineering, University of Michigan–Dearborn</p></div>
         <div class="fact reveal"><p class="k">M.S. · 2017</p><p class="v">Electronics Engineering, Kyungpook National University, South Korea</p></div>
       </div>
       <div class="reveal">
-        <p class="k" style="font-family:var(--mono);font-size:12px;color:var(--text-3);margin-bottom:12px">TOOLS &amp; METHODS</p>
-        <div class="tools">
-          <span>Zemax OpticStudio</span><span>Lumerical FDTD</span><span>RCWA</span><span>Synopsys RSoft</span><span>High-NA &amp; polarization optics</span><span>Tolerance analysis</span><span>Optomechanical alignment</span><span>PSF / FWHM / USAF testing</span><span>PECVD</span><span>E-beam lithography</span><span>RIE / ICP etching</span><span>SEM &amp; ellipsometry</span><span>GDSII / KLayout</span><span>Python</span><span>MATLAB</span><span>C/C++</span>
-        </div>
+        <p class="tools-k">TOOLS &amp; METHODS</p>
+        <div class="tools"><span>Zemax OpticStudio</span><span>Lumerical FDTD</span><span>RCWA</span><span>Synopsys RSoft</span><span>High-NA &amp; polarization optics</span><span>Tolerance analysis</span><span>Optomechanical alignment</span><span>PSF / FWHM / USAF testing</span><span>PECVD</span><span>E-beam lithography</span><span>RIE / ICP etching</span><span>SEM &amp; ellipsometry</span><span>GDSII / KLayout</span><span>Python</span><span>MATLAB</span><span>C/C++</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= EXPERIENCE ================= -->
-<section class="section white" id="experience">
+<section class="interlude" id="geometric-phase" aria-labelledby="gp-title">
+  <canvas id="fins" aria-hidden="true"></canvas>
+  <div class="wrap interlude-inner">
+    <p class="eyebrow reveal">Concept · Geometric phase</p>
+    <h2 class="display ca reveal" id="gp-title">Turn a nanofin by <em>θ</em>, and light gains a phase of <em>2θ</em>.</h2>
+    <p class="lede reveal">Each nanofin acts as a tiny half-wave plate. Rotate thousands of them by half the lens phase and a flat chip focuses light like a lens. It's the principle behind my silicon-rich-nitride metalenses, designed for numerical apertures up to 0.99. Move your cursor: every fin turns to chase the focus.</p>
+    <p class="formula reveal"><b>PANCHARATNAM–BERRY PHASE</b> θ(x, y) = φ(x, y) / 2</p>
+  </div>
+</section>
+
+<section class="section tone" id="experience">
   <div class="wrap">
     <div class="section-head">
+      <span class="ghost" aria-hidden="true">02</span>
       <div class="titles">
-        <p class="eyebrow reveal">02 — EXPERIENCE</p>
-        <h2 class="h2 reveal">Experience</h2>
+        <p class="eyebrow reveal">02 — Experience</p>
+        <h2 class="h2 ca reveal">Experience</h2>
       </div>
-      <a class="btn btn-dark reveal" href="assets/cv.pdf">Download CV (PDF) <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost reveal" href="assets/cv.pdf">Download CV (PDF) <span class="arrow" aria-hidden="true">→</span></a>
     </div>
     <div class="exp">
       <ol class="timeline">
@@ -138,9 +164,7 @@
         <div class="side-card reveal">
           <p class="k">CERTIFICATIONS</p>
           <ul>
-            <li><strong>Introduction to Optical System Design with Ansys Zemax OpticStudio</strong><span>SimuTech Group · May 2025</span></li>
-            <li><strong>Photonic Integrated Circuits 2: Sensor Design and Fabrication (PIC-2)</strong><span>AIM Photonics · Jan 2026</span></li>
-            <li><strong>Fabless Photonic Integrated Circuits Design (PIC-1)</strong><span>AIM Photonics · July 2024</span></li>
+            <li><strong>Introduction to Optical System Design with Ansys Zemax OpticStudio</strong><span>SimuTech Group · May 2025</span></li><li><strong>Photonic Integrated Circuits 2: Sensor Design and Fabrication (PIC-2)</strong><span>AIM Photonics · Jan 2026</span></li><li><strong>Fabless Photonic Integrated Circuits Design (PIC-1)</strong><span>AIM Photonics · July 2024</span></li>
           </ul>
         </div>
       </aside>
@@ -148,13 +172,18 @@
   </div>
 </section>
 
-<!-- ================= RESEARCH ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="track"><span>Metalenses</span><span>Geometric phase</span><span>Silicon-rich nitride</span><span>High numerical aperture</span><span>Polarization imaging</span><span>Integrated photonics</span><span>Optical phased arrays</span><span>Dispersion engineering</span><span>Ring resonators</span><span>Nanofabrication</span><span>Fluorescence microscopy</span><span>Zemax · FDTD · RCWA</span><span>Metalenses</span><span>Geometric phase</span><span>Silicon-rich nitride</span><span>High numerical aperture</span><span>Polarization imaging</span><span>Integrated photonics</span><span>Optical phased arrays</span><span>Dispersion engineering</span><span>Ring resonators</span><span>Nanofabrication</span><span>Fluorescence microscopy</span><span>Zemax · FDTD · RCWA</span></div>
+  <div class="track rev"><span>Optical phased arrays</span><span>Dispersion engineering</span><span>Ring resonators</span><span>Nanofabrication</span><span>Fluorescence microscopy</span><span>Zemax · FDTD · RCWA</span><span>Metalenses</span><span>Geometric phase</span><span>Silicon-rich nitride</span><span>High numerical aperture</span><span>Polarization imaging</span><span>Integrated photonics</span><span>Optical phased arrays</span><span>Dispersion engineering</span><span>Ring resonators</span><span>Nanofabrication</span><span>Fluorescence microscopy</span><span>Zemax · FDTD · RCWA</span><span>Metalenses</span><span>Geometric phase</span><span>Silicon-rich nitride</span><span>High numerical aperture</span><span>Polarization imaging</span><span>Integrated photonics</span></div>
+</div>
+
 <section class="section" id="research">
   <div class="wrap">
     <div class="section-head">
+      <span class="ghost" aria-hidden="true">03</span>
       <div class="titles">
-        <p class="eyebrow reveal">03 — RESEARCH</p>
-        <h2 class="h2 reveal">Selected projects</h2>
+        <p class="eyebrow reveal">03 — Research</p>
+        <h2 class="h2 ca reveal">Selected <em>projects</em></h2>
       </div>
       <div class="filters reveal" role="group" aria-label="Filter projects" data-filter-group="project-list">
         <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -163,32 +192,27 @@
         <button class="filter" type="button" data-filter="design" aria-pressed="false">Design</button>
       </div>
     </div>
-
     <div id="project-list">
-      <h3 class="pub-group reveal" data-tags="journal">Journal articles</h3>
       <article class="feature glow reveal" data-tags="imaging fabricated">
         <div class="media">
-          <button class="zoom" type="button" data-zoom="Optical micrographs of the three fabricated metalenses: NA 0.54, 0.92 and 0.97.">
-            <img src="assets/img/multina-lenses.jpg" alt="Optical micrographs of three fabricated metalenses with numerical apertures 0.54, 0.92 and 0.97" loading="lazy">
-          </button>
+          <div class="shot" data-loupe>
+            <button class="zoom" type="button" data-zoom="Optical micrographs of the three fabricated metalenses: NA 0.54, 0.92 and 0.97.">
+              <img src="assets/img/multina-lenses.jpg" alt="Optical micrographs of three fabricated metalenses with numerical apertures 0.54, 0.92 and 0.97" loading="lazy">
+            </button>
+          </div>
+          <svg class="cones" id="na-cones" role="img" aria-label="Light cones of the three lenses at 660 nm: NA 0.54 bends light by up to 32.7 degrees, NA 0.92 by 66.9 degrees and NA 0.97 by 75.9 degrees"></svg>
         </div>
         <div class="body">
-          <div class="chips"><span class="chip ink">FEATURED</span><span class="chip ink">EDITOR'S PICK</span><span class="chip ink">Fabricated</span><span class="chip ink">Microscopy</span></div>
-          <h3>Multi-NA metalens array for compact high-NA microscopy</h3>
+          <div class="chips"><span class="chip">FEATURED</span><span class="chip gold">EDITOR'S PICK</span><span class="chip">Fabricated</span><span class="chip">Microscopy</span></div>
+          <h3 class="ca">Multi-NA metalens array for compact high-NA microscopy</h3>
           <p>Three co-planar silicon-rich nitride metalenses on a single chip, working at 660 nm. A tailored PECVD film gives a high, tunable refractive index with low absorption, and fluorescence imaging of labelled endothelial cells shows the array is ready for real bio-imaging.</p>
-          <div class="na-chart" role="img" aria-label="Bar chart of the three numerical apertures on one chip: 0.54, 0.92 and 0.97">
-            <span class="cap">NUMERICAL APERTURES ON ONE CHIP · 660 nm</span>
-            <div class="na-row"><span class="lbl">Lens 1</span><span class="track"><span class="bar" style="--w:54%;background:#5B6584;display:block"></span></span><span class="val">0.54</span></div>
-            <div class="na-row"><span class="lbl">Lens 2</span><span class="track"><span class="bar" style="--w:92%;background:#7C8FD6;display:block"></span></span><span class="val">0.92</span></div>
-            <div class="na-row"><span class="lbl">Lens 3</span><span class="track"><span class="bar" style="--w:97%;background:linear-gradient(90deg,#9DB4FF,#FFFFFF);display:block"></span></span><span class="val">0.97</span></div>
-          </div>
-          <div class="meta-line"><a class="link-ink" href="https://doi.org/10.1364/OL.582653">Read the paper ↗</a><span class="src">OPTICS LETTERS · 2026 · EDITOR'S PICK</span></div>
+          <p>The light cones show what numerical aperture means: the steeper a lens bends light, the finer the detail it resolves. At NA 0.97, light converges at almost 76° from the axis.</p>
+          <div class="meta-line"><a class="link-ink" href="https://doi.org/10.1364/OL.582653">Read the paper ↗</a><span class="src">OPTICS LETTERS · 2026</span></div>
         </div>
       </article>
-
       <div class="cards" data-stagger>
         <article class="card tilt glow reveal" data-tags="imaging fabricated">
-          <div class="thumb contain"><button class="zoom" type="button" data-zoom="A metalens array images a leaf in two polarizations at once, compared with a conventional lens."><img src="assets/img/plant.jpg" alt="Illustration comparing a conventional lens with a polarization-sensitive metalens array imaging a leaf" loading="lazy"></button></div>
+          <div class="thumb plate" data-loupe><button class="zoom" type="button" data-zoom="A metalens array images a leaf in two polarizations at once, compared with a conventional lens."><img src="assets/img/plant.jpg" alt="Illustration comparing a conventional lens with a polarization-sensitive metalens array imaging a leaf" loading="lazy"></button></div>
           <div class="body">
             <div class="chips"><span class="chip">Fabricated</span><span class="chip">Bio-imaging</span></div>
             <h3>Polarization-resolved plant imaging</h3>
@@ -197,7 +221,7 @@
           </div>
         </article>
         <article class="card tilt glow reveal" data-tags="design">
-          <div class="thumb black"><button class="zoom" type="button" data-zoom="Simulated geometric-phase metalens in silicon-rich nitride focusing red light."><img src="assets/img/sinx-mk1.jpg" alt="3D render of a nanofin metalens on glass focusing red light" loading="lazy"></button></div>
+          <div class="thumb" data-loupe><button class="zoom" type="button" data-zoom="Simulated geometric-phase metalens in silicon-rich nitride focusing red light."><img src="assets/img/sinx-mk1.jpg" alt="3D render of a nanofin metalens on glass focusing red light" loading="lazy"></button></div>
           <div class="body">
             <div class="chips"><span class="chip">Design</span><span class="chip">High NA</span></div>
             <h3>High-NA metalenses with pitch-size control</h3>
@@ -217,43 +241,74 @@
   </div>
 </section>
 
-<!-- ================= PROCESS ================= -->
-<section class="section white" id="process">
+<section class="interlude pic-band" id="integrated-photonics" aria-labelledby="pic-title">
+  <canvas id="pic" aria-hidden="true"></canvas>
+  <div class="wrap interlude-inner">
+    <p class="eyebrow reveal">Concept · Integrated photonics</p>
+    <h2 class="display ca reveal" id="pic-title">Light on a chip, <em>steered</em> by phase alone.</h2>
+    <p class="lede reveal">Photonic integrated circuits guide light through waveguides narrower than a micron. My AIM Photonics PIC-1 and PIC-2 training (fabless design; sensor design and fabrication) and my optical-phased-array and waveguide-sensor papers use these building blocks: grating couplers, MMI splitters, ring resonators, thermo-optic heaters and emitter arrays. Move your cursor up or down to steer the beam, with no moving parts.</p>
+    <p class="formula reveal"><b>BEAM STEERING</b> sin θ = λ Δφ / (2π d)</p>
+    <div class="chips reveal"><span class="chip">AIM Photonics PIC-1 · 2024</span><span class="chip">AIM Photonics PIC-2 · 2026</span><a class="chip link" href="#publications">Phased-array &amp; waveguide papers ↓</a></div>
+    <p class="pic-hud reveal" id="pic-angle" aria-hidden="true">θ = +0.0°</p>
+  </div>
+</section>
+
+<section class="section tone" id="process">
   <div class="wrap">
     <div class="section-head">
+      <span class="ghost" aria-hidden="true">04</span>
       <div class="titles">
-        <p class="eyebrow reveal">04 — DESIGN TO DEVICE</p>
-        <h2 class="h2 reveal">One workflow, from simulation to a lens you can hold.</h2>
+        <p class="eyebrow reveal">04 — Design to device</p>
+        <h2 class="h2 ca reveal">One workflow, from simulation to a lens you can <em>hold</em>.</h2>
       </div>
+      
     </div>
-    <div class="process" data-stagger>
-      <article class="step tilt reveal">
-        <div class="thumb contain"><img src="assets/img/unit-cell.jpg" alt="Unit-cell schematic: a silicon-rich nitride nanofin on silica, with length, width, height, rotation angle and pitch" loading="lazy"></div>
-        <div class="body"><span class="num">01</span><h3>Design</h3><p>Meta-atom libraries from RCWA and FDTD simulation, and inverse design of the lens phase.</p></div>
-      </article>
-      <article class="step tilt reveal">
-        <div class="thumb"><img src="assets/img/cleanroom.jpg" alt="Alireza Khalilian in a cleanroom gown at the Lurie Nanofabrication Facility, holding a sample wafer" style="object-position:50% 20%" loading="lazy"></div>
-        <div class="body"><span class="num">02</span><h3>Fabricate</h3><p>Tunable-index silicon-rich nitride, e-beam lithography and CMOS-compatible steps at the Lurie Nanofabrication Facility, University of Michigan.</p></div>
-      </article>
-      <article class="step tilt reveal">
-        <div class="thumb contain"><img src="assets/img/bench.jpg" alt="Optical bench render: collimated source, sample holder, objectives, metalens array and camera" loading="lazy"></div>
-        <div class="body"><span class="num">03</span><h3>Characterize</h3><p>Focal-spot scans, focusing efficiency and polarization-resolved measurements on a custom bench.</p></div>
-      </article>
-      <article class="step tilt reveal">
-        <div class="thumb"><img src="assets/img/multina-imaging.jpg" alt="Resolution-target and logo images captured through a fabricated metalens" loading="lazy"></div>
-        <div class="body"><span class="num">04</span><h3>Apply</h3><p>Compact high-NA microscopy, fluorescence imaging and label-free plant imaging.</p></div>
-      </article>
+    <div class="story">
+      <div class="story-visual" aria-hidden="true">
+        <figure class="sv plate is-active" data-step="0" data-cap="Silicon-rich nitride nanofin unit cell"><img src="assets/img/unit-cell.jpg" alt="Unit-cell schematic: a silicon-rich nitride nanofin on silica, with length, width, height, rotation angle and pitch" loading="lazy"></figure><figure class="sv" data-step="1" data-cap="Lurie Nanofabrication Facility, University of Michigan"><img src="assets/img/cleanroom.jpg" alt="Alireza Khalilian in a cleanroom gown at the Lurie Nanofabrication Facility, holding a sample wafer" loading="lazy" style="object-position:50% 22%"></figure><figure class="sv plate" data-step="2" data-cap="Custom characterization bench"><img src="assets/img/bench.jpg" alt="Optical bench render: collimated source, sample holder, objectives, metalens array and camera" loading="lazy"></figure><figure class="sv" data-step="3" data-cap="Imaging through a fabricated metalens"><img src="assets/img/multina-imaging.jpg" alt="Resolution-target and logo images captured through a fabricated metalens" loading="lazy"></figure>
+        <div class="sv-hud"><p class="sv-count"><span>01</span><small> / 04</small></p><p class="sv-cap">Silicon-rich nitride nanofin unit cell</p></div>
+      </div>
+      <ol class="story-steps">
+        <li class="step-block is-active" data-step="0">
+          <div class="step-img plate"><img src="assets/img/unit-cell.jpg" alt="Unit-cell schematic: a silicon-rich nitride nanofin on silica, with length, width, height, rotation angle and pitch" loading="lazy"></div>
+          <span class="num">STEP 01 / 04</span>
+          <h3 class="ca">Design</h3>
+          <p>Meta-atom libraries from RCWA and FDTD simulation, and inverse design of the lens phase, checked against what the fab can actually make.</p>
+          <ul class="tags"><li>RCWA</li><li>Lumerical FDTD</li><li>Zemax OpticStudio</li><li>Inverse design</li></ul>
+        </li>
+        <li class="step-block" data-step="1">
+          <div class="step-img"><img src="assets/img/cleanroom.jpg" alt="Alireza Khalilian in a cleanroom gown at the Lurie Nanofabrication Facility, holding a sample wafer" loading="lazy" style="object-position:50% 22%"></div>
+          <span class="num">STEP 02 / 04</span>
+          <h3 class="ca">Fabricate</h3>
+          <p>Tunable-index silicon-rich nitride by PECVD, e-beam lithography, etching and inspection at the Lurie Nanofabrication Facility, University of Michigan.</p>
+          <ul class="tags"><li>PECVD</li><li>E-beam lithography</li><li>RIE / ICP</li><li>SEM</li></ul>
+        </li>
+        <li class="step-block" data-step="2">
+          <div class="step-img plate"><img src="assets/img/bench.jpg" alt="Optical bench render: collimated source, sample holder, objectives, metalens array and camera" loading="lazy"></div>
+          <span class="num">STEP 03 / 04</span>
+          <h3 class="ca">Characterize</h3>
+          <p>Focal-spot scans, focusing efficiency and polarization-resolved measurements on a custom bench, from laser source to camera sensor.</p>
+          <ul class="tags"><li>PSF / FWHM</li><li>Focusing efficiency</li><li>Polarimetry</li><li>Python automation</li></ul>
+        </li>
+        <li class="step-block" data-step="3">
+          <div class="step-img"><img src="assets/img/multina-imaging.jpg" alt="Resolution-target and logo images captured through a fabricated metalens" loading="lazy"></div>
+          <span class="num">STEP 04 / 04</span>
+          <h3 class="ca">Apply</h3>
+          <p>Compact high-NA microscopy, fluorescence imaging of cells and label-free, polarization-resolved plant imaging.</p>
+          <ul class="tags"><li>High-NA microscopy</li><li>Fluorescence</li><li>Plant imaging</li></ul>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
 
-<!-- ================= PUBLICATIONS ================= -->
 <section class="section" id="publications">
   <div class="wrap">
     <div class="section-head">
+      <span class="ghost" aria-hidden="true">05</span>
       <div class="titles">
-        <p class="eyebrow reveal">05 — PUBLICATIONS</p>
-        <h2 class="h2 reveal">Publications &amp; talks</h2>
+        <p class="eyebrow reveal">05 — Publications</p>
+        <h2 class="h2 ca reveal">Publications &amp; <em>talks</em></h2>
       </div>
       <div class="filters reveal" role="group" aria-label="Filter publications" data-filter-group="pub-list">
         <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -264,14 +319,7 @@
       </div>
     </div>
     <div class="pubs" id="pub-list">
-      <div class="pub prep reveal" data-tags="prep">
-        <p class="yr">—</p>
-        <div class="info">
-          <p class="k" style="font-family:var(--mono);font-size:12px;color:var(--text-3)">IN PREPARATION</p>
-          <p><strong>A. Khalilian</strong> et al., AI-assisted design of achromatic metalenses.</p>
-          <p><strong>A. Khalilian</strong> et al., Metasurface optics for hardware security.</p>
-        </div>
-      </div>
+      <h3 class="pub-group reveal" data-tags="journal">Journal articles</h3>
       <article class="pub reveal" data-tags="journal">
         <p class="yr">2026</p>
         <div class="thumb" style="background:#0F1320"><img src="assets/img/multina-lenses.jpg" alt="" loading="lazy"></div>
@@ -372,21 +420,30 @@
         <p class="yr">2024</p>
         <div class="info"><h3>Polarization-based metalenses with high numerical aperture and focusing efficiency utilizing silicon-rich nitride</h3><p class="au"><strong>A. Khalilian</strong>, B. Yu, Y. Yi</p><p class="venue">arXiv:2404.00134</p><div class="actions"><a href="https://arxiv.org/abs/2404.00134">arXiv ↗</a></div></div>
       </article>
+      <h3 class="pub-group reveal" data-tags="prep">In preparation</h3>
+      <div class="pub prep reveal" data-tags="prep">
+        <p class="yr">—</p>
+        <div class="info">
+          <p><strong>A. Khalilian</strong> et al., AI-assisted design of achromatic metalenses.</p>
+          <p><strong>A. Khalilian</strong> et al., Metasurface optics for hardware security.</p>
+        </div>
+      </div>
     </div>
     <p class="reveal pub-foot">Earlier work in control systems (2014) and clinical research (2013) is listed on Google Scholar. · <a href="https://scholar.google.com/citations?user=fOyrANsAAAAJ&amp;hl=en" style="font-weight:500">Full list on Google Scholar →</a></p>
   </div>
 </section>
 
-<!-- ================= LEARNING HUB ================= -->
-<section class="section white" id="learn">
+<section class="section tone" id="learn">
   <div class="wrap">
     <div class="section-head">
+      <span class="ghost" aria-hidden="true">06</span>
       <div class="titles">
-        <p class="eyebrow reveal">06 — LEARNING HUB</p>
-        <h2 class="h2 reveal">Photonic design, from first principles to inverse design.</h2>
-        <p class="lede reveal">Free tutorials with worked equations, interactive tools and Python you can run, arranged as a path to follow in order.</p>
+        <p class="eyebrow reveal">06 — Learning Hub</p>
+        <h2 class="h2 ca reveal">Photonic design, from first principles to <em>inverse design</em>.</h2>
       </div>
+      
     </div>
+    <p class="lede reveal" style="margin:-30px 0 48px">Free tutorials with worked equations, interactive tools and Python you can run, arranged as a path to follow in order.</p>
     <div class="banner reveal">
       <img src="assets/img/sinx-mk2.jpg" alt="Render of a silicon-rich nitride metalens focusing red light" loading="lazy">
       <div class="over">
@@ -419,20 +476,19 @@
   </div>
 </section>
 
-<!-- Hobbies & interests section removed until photos are added; see README. -->
-
-<!-- ================= TEACHING ================= -->
 <section class="section" id="teaching">
   <div class="wrap">
     <div class="section-head">
+      <span class="ghost" aria-hidden="true">07</span>
       <div class="titles">
-        <p class="eyebrow reveal">07 — TEACHING</p>
-        <h2 class="h2 reveal">Teaching</h2>
+        <p class="eyebrow reveal">07 — Teaching</p>
+        <h2 class="h2 ca reveal">Teaching</h2>
       </div>
+      
     </div>
     <div class="teach glow reveal">
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <p style="font-family:var(--mono);font-size:13px;color:var(--text-3)">GRADUATE STUDENT INSTRUCTOR · SEPT 2022 – PRESENT · UM–DEARBORN</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <p class="k">GRADUATE STUDENT INSTRUCTOR · SEPT 2022 – PRESENT · UM–DEARBORN</p>
         <h3>Electronics, semiconductor devices, programming &amp; labs</h3>
         <p>I teach undergraduate electronics, semiconductor-device, programming and laboratory courses, including recitations for ECE 270 <em>Computer Methods in ECE</em>. I write lab procedures and supervise hands-on experimental work.</p>
       </div>
@@ -443,12 +499,11 @@
   </div>
 </section>
 
-<!-- ================= CONTACT ================= -->
-<section class="section dark" id="contact">
+<section class="section contact-sec tone" id="contact">
   <div class="wrap contact">
-    <div style="display:flex;flex-direction:column;gap:22px">
-      <p class="eyebrow reveal">08 — CONTACT</p>
-      <h2 class="h2 reveal">Let's talk about flat optics, collaborations or photonic design roles.</h2>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <p class="eyebrow reveal">08 — Contact</p>
+      <h2 class="h2 ca reveal">Let's talk about <em>flat optics</em>, collaborations or photonic design roles.</h2>
       <p class="lede reveal">Open to optical hardware, imaging optics and photonics roles, and open to relocation.</p>
       <a class="mail reveal" href="mailto:akhalili@umich.edu">akhalili@umich.edu</a>
       <div class="hero-links reveal">
@@ -465,12 +520,13 @@
     </form>
   </div>
 </section>
+
 </main>
 
 <footer class="footer">
   <div class="wrap">
     <span>© <span id="year">2026</span> Alireza Khalilian</span>
-    <span>Hero: a live metalens. Each fin is rotated by half the local lens phase.</span>
+    <span>The hero is a live Huygens–Fresnel simulation; the concept bands show a real geometric-phase metalens layout and the array factor of an optical phased array.</span>
   </div>
 </footer>
 
@@ -512,7 +568,9 @@
   doi     = {10.1364/OL.545309}
 }</script>
 
-<script src="assets/js/hero.js?v=4"></script>
-<script src="assets/js/main.js?v=4"></script>
+<script src="assets/js/hero-gl.js?v=5"></script>
+<script src="assets/js/fins.js?v=5"></script>
+<script src="assets/js/pic.js?v=5"></script>
+<script src="assets/js/main.js?v=5"></script>
 </body>
 </html>
